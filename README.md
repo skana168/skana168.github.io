@@ -46,6 +46,7 @@ For the DevSweep page, follow the same changes in `devsweep/index.html`; `main.j
 - `assets/devsweep-main.png` — DevSweep main window, 2720 × 900, copied from `docs/screenshots/main.png` in the DevSweep repository.
 - `assets/devsweep-icon.svg` — DevSweep icon, copied from `assets/icon.svg` in the DevSweep repository.
 - `assets/mb-screen-5.jpg` — Moment Bloom countdown screen, cropped from the official App Store screenshot.
+- `assets/lessons-mode-banner.svg` — lessons-mode banner, 1600 × 400, copied from `assets/banner.svg` in the lessons-mode repository.
 - `assets/favicon.svg` — site favicon.
 
 Replace an image and update its `width` / `height` if the size changes. Images are relative paths; the site is multi-file, not a single-file export.
@@ -71,6 +72,7 @@ Open `http://localhost:4173/` and `http://localhost:4173/devsweep/`, and check b
 - The language choice carries between the landing page and `/devsweep/`.
 - The DevSweep "详情" link opens `devsweep/`; its screenshot and styles load.
 - The Moment Bloom image loads and the phone plate keeps its shape.
+- The lessons-mode card renders with its banner, and its GitHub and skills.sh links resolve.
 - Every link opens the intended page in the same tab.
 - On `/devsweep/`, the screenshot link opens the full image, and the back and footer links return to `../`.
 - Tab through the skip link, masthead, hero index, brief links, studio link and GitHub CTA. Focus is visible.

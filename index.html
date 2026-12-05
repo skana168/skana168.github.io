@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skana · 一个人的软件工作室</title>
-<meta name="description" content="Skana 是一个人的软件工作室，做本地优先的工具：DevSweep 与 Moment Bloom。 / Skana is a one-person software studio making local-first tools: DevSweep and Moment Bloom.">
+<meta name="description" content="Skana 是一个人的软件工作室，做本地优先的工具：DevSweep、Moment Bloom 与 lessons-mode。 / Skana is a one-person software studio making local-first tools: DevSweep, Moment Bloom and lessons-mode.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Skana · 一个人的软件工作室">
-<meta property="og:description" content="本地优先的工具，一个人做。DevSweep 与 Moment Bloom。">
+<meta property="og:description" content="本地优先的工具，一个人做。DevSweep、Moment Bloom 与 lessons-mode。">
 <meta property="og:url" content="https://skana168.github.io/">
 <meta property="og:image" content="https://skana168.github.io/assets/devsweep-main.png">
 <meta property="og:image:width" content="2720">
@@ -103,15 +103,16 @@
   .brief__top { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
   .brief__num { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
   .brief__state { font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--blue); }
-  .brief:nth-child(3) .brief__state { color: var(--orange-text); }
+  .brief--next .brief__state { color: var(--orange-text); }
   .brief h3 { margin-top: .3rem; font-size: 1.55rem; line-height: 1.05; letter-spacing: -.04em; font-weight: 800; }
   .brief h3 small { display: block; margin-top: .2rem; font-family: var(--mono); font-size: .75rem; font-weight: 400; letter-spacing: .03em; color: var(--muted); }
   .brief p { margin-top: .5rem; font-size: .875rem; line-height: 1.55; color: #222; }
   .brief__meta { margin-top: .45rem; font-family: var(--mono); font-size: .875rem; line-height: 1.5; letter-spacing: .02em; color: var(--muted); }
   .brief__media { margin-top: .65rem; border: 1px solid var(--ink); padding: .3rem; background: #fff; }
   .brief__media img { width: 100%; }
-  .brief__media--phone { background: var(--ink); padding: .6rem; display: flex; align-items: center; justify-content: center; }
-  .brief__media--phone img { width: auto; height: 140px; border: 2px solid #333; border-radius: 10px; }
+  /* the Moment Bloom crop is stored sideways; rotate it into landscape */
+  .brief__media--phone { position: relative; aspect-ratio: 1818 / 895; background: var(--ink); padding: .6rem; container-type: inline-size; overflow: hidden; }
+  .brief__media--phone img { position: absolute; top: 50%; left: 50%; width: auto; height: 100cqw; max-width: none; border: 2px solid #333; border-radius: 10px; transform: translate(-50%, -50%) rotate(-90deg); }
   .brief__links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .5rem; }
   .brief__links a { font-family: var(--mono); font-size: .75rem; letter-spacing: .03em; }
   .brief--next { background: repeating-linear-gradient(135deg, #fff 0 9px, #F4F4F2 9px 18px); }
@@ -189,7 +190,6 @@
     .hero h1 { font-size: 2.9rem; }
     html[lang="en"] .hero h1 { font-size: 2.35rem; }
     .hero__grid { gap: 0; }
-    .brief__media--phone img { height: 120px; }
     .nav { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -239,7 +239,7 @@
     <div class="page grid12 hero__grid">
       <div class="hero__main">
         <h1 id="hero-title"><span class="bi"><span lang="zh-CN">软件应该<br>待在你的<br><span class="accent">机器上。</span></span><span lang="en">Software should<br>stay on your<br><span class="accent">machine.</span></span></span></h1>
-        <p class="hero__deck"><span class="bi"><span lang="zh-CN">Skana 是一个人的软件工作室，做本地优先的工具。数据不出本机，账号能不要就不要。现在两件，后面还会有。</span><span lang="en">Skana is a one-person software studio making local-first tools. Data stays on your machine. No account when it can be avoided. Two tools now; more in the works.</span></span></p>
+        <p class="hero__deck"><span class="bi"><span lang="zh-CN">Skana 是一个人的软件工作室，做本地优先的工具。数据不出本机，账号能不要就不要。现在三件，后面还会有。</span><span lang="en">Skana is a one-person software studio making local-first tools. Data stays on your machine. No account when it can be avoided. Three tools now; more in the works.</span></span></p>
         <div class="hero__links">
           <a class="blue" href="#briefs"><span class="bi"><span lang="zh-CN">查看工具简报</span><span lang="en">Read the tool briefs</span></span> →</a>
           <a class="blue" href="https://github.com/skana168">github.com/skana168 ↗</a>
@@ -249,15 +249,16 @@
         <p class="label">Index / 2026</p>
         <a class="index-row" href="#briefs"><span class="index-row__num">01</span><span class="index-row__name">DevSweep</span><span class="index-row__arrow">↗</span><span class="index-row__meta">RUST · macOS / Windows · v0.4.0</span></a>
         <a class="index-row" href="#briefs"><span class="index-row__num">02</span><span class="index-row__name">Moment Bloom</span><span class="index-row__arrow">↗</span><span class="index-row__meta">SWIFT · iOS / Android · v1.0.2</span></a>
-        <div class="index-row index-row--next"><span class="index-row__num">03</span><span class="index-row__name"><span class="bi"><span lang="zh-CN">下一件</span><span lang="en">Next</span></span></span><span class="index-row__arrow">+</span><span class="index-row__meta">IN THE WORKS · —</span></div>
-        <p class="hero__stats"><span>02 TOOLS</span><span>01 PERSON</span><span>00 ACCOUNTS</span></p>
+        <a class="index-row" href="#briefs"><span class="index-row__num">03</span><span class="index-row__name">lessons-mode</span><span class="index-row__arrow">↗</span><span class="index-row__meta">MARKDOWN · CLAUDE CODE / CURSOR · MIT</span></a>
+        <div class="index-row index-row--next"><span class="index-row__num">04</span><span class="index-row__name"><span class="bi"><span lang="zh-CN">下一件</span><span lang="en">Next</span></span></span><span class="index-row__arrow">+</span><span class="index-row__meta">IN THE WORKS · —</span></div>
+        <p class="hero__stats"><span>03 TOOLS</span><span>01 PERSON</span><span>00 ACCOUNTS</span></p>
       </aside>
     </div>
   </section>
 
   <section class="briefs" id="briefs" aria-labelledby="briefs-title">
     <div class="page">
-      <div class="briefs__head"><span id="briefs-title">01 / <span class="bi"><span lang="zh-CN">工具简报</span><span lang="en">Tool briefs</span></span></span><span>02 NOW / 01 NEXT</span></div>
+      <div class="briefs__head"><span id="briefs-title">01 / <span class="bi"><span lang="zh-CN">工具简报</span><span lang="en">Tool briefs</span></span></span><span>03 NOW / 01 NEXT</span></div>
       <div class="briefs__grid">
         <article class="brief" data-reveal>
           <div class="brief__top"><span class="brief__num">01</span><span class="brief__state"><span class="bi"><span lang="zh-CN">已发布</span><span lang="en">Shipped</span></span></span></div>
@@ -275,12 +276,20 @@
           <div class="brief__media brief__media--phone"><img src="assets/mb-screen-5.jpg" loading="lazy" decoding="async" alt="Moment Bloom 倒计时 / Moment Bloom countdown"></div>
           <div class="brief__links"><a class="blue" href="https://apps.apple.com/us/app/moment-bloom/id6815054376">App Store ↗</a><a class="blue" href="https://skana168.github.io/moment-bloom-site/"><span class="bi"><span lang="zh-CN">隐私与支持</span><span lang="en">Privacy and support</span></span> ↗</a></div>
         </article>
+        <article class="brief" data-reveal>
+          <div class="brief__top"><span class="brief__num">03</span><span class="brief__state"><span class="bi"><span lang="zh-CN">已发布</span><span lang="en">Shipped</span></span></span></div>
+          <h3>lessons-mode<small><span class="bi"><span lang="zh-CN">让 Agent 把同一个坑只踩一次</span><span lang="en">Let your agent fall into the same pitfall only once</span></span></small></h3>
+          <p><span class="bi"><span lang="zh-CN">把返工和教训记进 LESSONS.md，同一类错误反复出现就晋升成永久规范。</span><span lang="en">Logs rework and lessons in LESSONS.md; when a mistake keeps recurring, it is promoted to a permanent rule.</span></span></p>
+          <p class="brief__meta">Markdown · Agent-agnostic · MIT</p>
+          <div class="brief__media"><img src="assets/lessons-mode-banner.svg" width="1600" height="400" loading="lazy" decoding="async" alt="lessons-mode 流程图 / The lessons-mode workflow"></div>
+          <div class="brief__links"><a class="blue" href="https://github.com/skana168/lessons-mode">GitHub ↗</a><a class="blue" href="https://skills.sh">skills.sh ↗</a></div>
+        </article>
         <article class="brief brief--next" data-reveal>
-          <div class="brief__top"><span class="brief__num">03</span><span class="brief__state">IN THE WORKS</span></div>
+          <div class="brief__top"><span class="brief__num">04</span><span class="brief__state">IN THE WORKS</span></div>
           <h3><span class="bi"><span lang="zh-CN">下一件</span><span lang="en">Next</span></span><small><span class="bi"><span lang="zh-CN">这个位置留给它</span><span lang="en">This slot is for it</span></span></small></h3>
           <p><span class="bi"><span lang="zh-CN">还在做。做好再放上来。不编造名字、日期或截图。</span><span lang="en">In the works. It goes up when it's done. No invented name, date or screenshot.</span></span></p>
           <p class="brief__meta">—</p>
-          <div class="brief__empty"><b>03 / IN THE WORKS</b><span><span class="bi"><span lang="zh-CN">下一期</span><span lang="en">Next issue</span></span></span></div>
+          <div class="brief__empty"><b>04 / IN THE WORKS</b><span><span class="bi"><span lang="zh-CN">下一期</span><span lang="en">Next issue</span></span></span></div>
         </article>
       </div>
     </div>
@@ -312,13 +321,13 @@
       <div class="studio__copy" data-reveal>
         <p class="mono">03 / <span class="bi"><span lang="zh-CN">工作室</span><span lang="en">Studio</span></span></p>
         <h2 id="studio-title"><span class="bi"><span lang="zh-CN">一个人的软件工作室。</span><span lang="en">A one-person software studio.</span></span></h2>
-        <p><span class="bi"><span lang="zh-CN">Skana 做桌面和移动端的工具，偏好本地优先。界面安静，功能做完。DevSweep、Moment Bloom 和下一件，都按这个标准做。</span><span lang="en">Skana makes desktop and mobile tools, with a preference for local-first. A quiet interface, a finished feature. DevSweep, Moment Bloom and the next one are all held to that standard.</span></span></p>
+        <p><span class="bi"><span lang="zh-CN">Skana 做桌面和移动端的工具，偏好本地优先。界面安静，功能做完。DevSweep、Moment Bloom、lessons-mode 和下一件，都按这个标准做。</span><span lang="en">Skana makes desktop and mobile tools, with a preference for local-first. A quiet interface, a finished feature. DevSweep, Moment Bloom, lessons-mode and the next one are all held to that standard.</span></span></p>
         <p style="margin-top:.75rem"><a class="blue" href="https://github.com/skana168">在 GitHub 看全部 / See everything on GitHub ↗</a></p>
       </div>
       <div class="studio__side" data-reveal>
         <div class="colophon">
           <div><span><span class="bi"><span lang="zh-CN">本期</span><span lang="en">Issue</span></span></span><span>2026 · No. 01</span></div>
-          <div><span><span class="bi"><span lang="zh-CN">工具</span><span lang="en">Tools</span></span></span><span>DevSweep · Moment Bloom · Next</span></div>
+          <div><span><span class="bi"><span lang="zh-CN">工具</span><span lang="en">Tools</span></span></span><span>DevSweep · Moment Bloom · lessons-mode · Next</span></div>
           <div><span><span class="bi"><span lang="zh-CN">设计 / 代码</span><span lang="en">Design / code</span></span></span><span>Skana</span></div>
           <div><span><span class="bi"><span lang="zh-CN">字体</span><span lang="en">Type</span></span></span><span><span class="bi"><span lang="zh-CN">系统字体</span><span lang="en">System fonts</span></span></span></div>
           <div><span><span class="bi"><span lang="zh-CN">追踪</span><span lang="en">Trackers</span></span></span><span><span class="bi"><span lang="zh-CN">无</span><span lang="en">None</span></span></span></div>

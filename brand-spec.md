@@ -38,6 +38,16 @@
   - `design-demos/brand-assets/mb-shot-1.jpg` … `mb-shot-6.jpg`（App Store 官方截图，1287×2796）
 - 来源：`https://apps.apple.com/us/app/moment-bloom/id6815054376`、`https://skana168.github.io/moment-bloom-site/`。
 
+## lessons-mode
+
+- 一句话：面向 AI 编程 Agent 的 `LESSONS.md` 自我演进技能套件，让同一个坑只踩一次。
+- 形态：Agent 无关的 `SKILL.md` 技能套件，四个技能——`lessons-mode`（路由）、`lessons-init`（初始化）、`lessons-review`（复盘计数）、`lessons-promote`（满 3 次晋升）。
+- 安装：`npx skills add skana168/lessons-mode`；兼容 Claude Code、Cursor、Windsurf、OpenCode。
+- 许可：MIT。状态：公开仓库（2026-12-03 创建），无版本号、无独立站点、无界面截图。
+- 真实素材：
+  - `assets/banner.svg`（1600×400）与 `assets/banner.png`（3200×800），来自仓库 `assets/`。
+- 来源：`https://github.com/skana168/lessons-mode`。
+
 ## 色彩事实
 
 | 来源 | 色值 | 用途 |
