@@ -42,7 +42,8 @@
         <div class="ds-hero__copy">
           <p class="hero__eyebrow kicker"><span class="bi"><span lang="zh-CN">开发工具 · macOS / Windows</span><span lang="en">Developer tool · macOS / Windows</span></span></p>
           <h1 id="hero-title"><span class="bi"><span lang="zh-CN">项目里的<span class="ds-nowrap">几十 GB</span>，<span class="ds-nowrap">该清一清了</span>。</span><span lang="en">Tens of gigabytes are hiding in your build folders.</span></span></h1>
-          <p class="hero__lede"><span class="bi"><span lang="zh-CN">DevSweep 扫描你的项目，找出构建产物和依赖缓存，标出各自占多少空间。勾选不需要的部分，确认后清理。删除默认进废纸篓。</span><span lang="en">DevSweep scans your projects for build artifacts and dependency caches, shows how much space each one takes, and deletes only what you tick. Deletions go to the Trash by default.</span></span></p>
+          <p class="hero__lede"><span class="bi"><span lang="zh-CN">DevSweep 扫描你的项目，找出构建产物和依赖缓存，标出各自占多少空间。勾选不需要的部分，确认后清理。默认尝试移入系统废纸篓或回收站。</span><span lang="en">DevSweep scans your projects for build artifacts and dependency caches, shows how much space each one takes, and deletes only what you tick. By default, DevSweep tries to move files to the system Trash or Recycle Bin.</span></span></p>
+          <p><span class="bi"><span lang="zh-CN">Windows：修复通过验证前，请勿用 DevSweep 清理网络共享盘（包括映射为盘符的网络盘）。在没有回收站的共享盘上，即使选择「移到回收站」，文件也可能被永久删除且不报错。</span><span lang="en">Windows: Until a fix is verified, do not use DevSweep to clean network shares, including mapped network drives. On shares without a Recycle Bin, even “Move to Trash” may permanently delete files without reporting an error.</span></span></p>
           <div class="ds-ctas">
             <a class="ds-cta ds-cta--primary" href="https://github.com/skana168/DevSweep/releases/latest"><span class="bi"><span lang="zh-CN">下载 DevSweep</span><span lang="en">Download DevSweep</span></span><span class="arrow" aria-hidden="true">↓</span></a>
             <a class="ds-cta ds-cta--secondary" href="https://github.com/skana168/DevSweep"><span class="bi"><span lang="zh-CN">查看源码</span><span lang="en">Source</span></span><span class="arrow" aria-hidden="true">↗</span></a>
@@ -157,7 +158,7 @@
           <span class="ds-step__num" aria-hidden="true">03</span>
           <div class="ds-step__body">
             <p class="ds-step__title"><span class="bi"><span lang="zh-CN">确认清理</span><span lang="en">Confirm</span></span></p>
-            <p class="ds-step__text"><span class="bi"><span lang="zh-CN">默认进废纸篓，误删可恢复；设置里可以改成直接删除。</span><span lang="en">Deletions go to the Trash by default, so a mistake is recoverable; Settings can switch to permanent deletion.</span></span></p>
+            <p class="ds-step__text"><span class="bi"><span lang="zh-CN">默认尝试移入系统废纸篓或回收站。只有实际移入的文件才能从那里恢复。设置里可改用直接删除。</span><span lang="en">By default, DevSweep tries to move files to the system Trash or Recycle Bin. Only files that actually reach it can be restored from there. Settings can switch to permanent deletion.</span></span></p>
           </div>
         </li>
       </ol>
@@ -180,6 +181,7 @@
           <h3>Windows</h3>
           <p class="ds-install__file">devsweep_<span class="bi"><span lang="zh-CN">&lt;版本&gt;</span><span lang="en">&lt;version&gt;</span></span>_windows.zip</p>
           <p><span class="bi"><span lang="zh-CN">便携版，解压后运行 devsweep.exe。</span><span lang="en">Portable. Unzip and run devsweep.exe.</span></span></p>
+          <p><span class="bi"><span lang="zh-CN">Windows：修复通过验证前，请勿用 DevSweep 清理网络共享盘（包括映射为盘符的网络盘）。在没有回收站的共享盘上，即使选择「移到回收站」，文件也可能被永久删除且不报错。</span><span lang="en">Windows: Until a fix is verified, do not use DevSweep to clean network shares, including mapped network drives. On shares without a Recycle Bin, even “Move to Trash” may permanently delete files without reporting an error.</span></span></p>
         </div>
       </div>
       <div class="ds-install__links">
